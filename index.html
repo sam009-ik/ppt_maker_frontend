@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to PowerPoint Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Text to PowerPoint Generator</h1>
+            <p class="header__subtitle">Transform your text into professional presentations with AI-powered analysis and custom template styling</p>
+        </header>
+
+        <main class="main">
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step__number">1</div>
+                    <div class="step__title">Input Text</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step__number">2</div>
+                    <div class="step__title">Configure AI</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step__number">3</div>
+                    <div class="step__title">Upload Template</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step__number">4</div>
+                    <div class="step__title">Generate</div>
+                </div>
+            </div>
+
+            <form id="presentationForm" class="form">
+                <!-- Step 1: Text Input -->
+                <section class="section" data-section="1">
+                    <div class="card">
+                        <h2 class="section__title">1. Input Your Content</h2>
+                        <div class="form-group">
+                            <label for="inputText" class="form-label">
+                                Paste your text, markdown, or prose content
+                                <span class="required">*</span>
+                            </label>
+                            <textarea 
+                                id="inputText" 
+                                class="form-control form-control--large" 
+                                placeholder="Paste your content here... This can be markdown, long-form prose, bullet points, or any text you want to convert into a presentation. The AI will intelligently break it down into appropriate slide content."
+                                required
+                                rows="12"
+                            ></textarea>
+                            <div class="form-hint">
+                                <span class="char-count">0 characters</span> • Supports markdown formatting
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guidance" class="form-label">
+                                Presentation guidance (optional)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="guidance" 
+                                class="form-control"
+                                placeholder="e.g., Turn into investor pitch deck, Create training presentation, Make sales presentation"
+                            >
+                            <div class="guidance-examples">
+                                <span class="form-hint">Quick examples:</span>
+                                <div class="example-tags">
+                                    <button type="button" class="tag" data-guidance="Turn into investor pitch deck">Investor Pitch</button>
+                                    <button type="button" class="tag" data-guidance="Create training presentation">Training</button>
+                                    <button type="button" class="tag" data-guidance="Make sales presentation">Sales Deck</button>
+                                    <button type="button" class="tag" data-guidance="Format as research summary">Research Summary</button>
+                                    <button type="button" class="tag" data-guidance="Structure as project overview">Project Overview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 2: AI Configuration -->
+                <section class="section" data-section="2">
+                    <div class="card">
+                        <h2 class="section__title">2. Configure AI Provider</h2>
+                        
+                        <div class="form-group">
+                            <label for="llmProvider" class="form-label">
+                                Choose your LLM provider
+                                <span class="required">*</span>
+                            </label>
+                            <select id="llmProvider" class="form-control" required>
+                                <option value="">Select AI provider</option>
+                                <option value="openai">OpenAI (GPT-4)</option>
+                                <option value="anthropic">Anthropic (Claude)</option>
+                                <option value="gemini">Google Gemini</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apiKey" class="form-label">
+                                Your API Key
+                                <span class="required">*</span>
+                            </label>
+                            <div class="api-key-input">
+                                <input 
+                                    type="password" 
+                                    id="apiKey" 
+                                    class="form-control"
+                                    placeholder="Enter your API key"
+                                    required
+                                >
+                                <button type="button" class="btn btn--outline btn--sm toggle-visibility" aria-label="Toggle API key visibility">
+                                    <span class="visibility-icon">👁️</span>
+                                </button>
+                            </div>
+                            <div class="security-notice">
+                                <div class="security-notice__icon">🔒</div>
+                                <div class="security-notice__text">
+                                    <strong>Secure & Private:</strong> Your API key is never stored on our servers. It's used only for this session and then discarded.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 3: Template Upload -->
+                <section class="section" data-section="3">
+                    <div class="card">
+                        <h2 class="section__title">3. Upload PowerPoint Template</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Upload your PowerPoint template
+                                <span class="optional">(Optional)</span>
+                            </label>
+                            <div class="file-upload" id="fileUpload">
+                                <div class="file-upload__dropzone" id="dropzone">
+                                    <div class="file-upload__icon">📄</div>
+                                    <div class="file-upload__text">
+                                        <strong>Drag and drop your PowerPoint file here</strong>
+                                        <br>or click to browse
+                                    </div>
+                                    <div class="file-upload__formats">
+                                        Supports .pptx and .potx files (max 50MB)
+                                    </div>
+                                </div>
+                                <input 
+                                    type="file" 
+                                    id="templateFile" 
+                                    class="file-upload__input"
+                                    accept=".pptx,.potx"
+                                >
+                                <div class="file-upload__selected" id="selectedFile" style="display: none;">
+                                    <div class="file-info">
+                                        <div class="file-info__icon">📄</div>
+                                        <div class="file-info__details">
+                                            <div class="file-info__name"></div>
+                                            <div class="file-info__size"></div>
+                                        </div>
+                                        <button type="button" class="btn btn--outline btn--sm remove-file">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 4: Generate -->
+                <section class="section" data-section="4">
+                    <div class="card">
+                        <h2 class="section__title">4. Generate Your Presentation</h2>
+                        
+                        <div class="generation-controls">
+                            <button type="submit" class="btn btn--primary btn--lg btn--full-width" id="generateBtn">
+                                <span class="btn-text">Generate Presentation</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <div class="spinner"></div>
+                                    Processing...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+            <!-- Processing Status -->
+            <div class="processing-status" id="processingStatus" style="display: none;">
+                <div class="card">
+                    <h3>Processing Your Presentation</h3>
+                    <div class="progress-bar">
+                        <div class="progress-bar__fill" id="progressFill"></div>
+                    </div>
+                    <div class="processing-steps">
+                        <div class="processing-step" id="step-0">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Analyzing input text...</div>
+                        </div>
+                        <div class="processing-step" id="step-1">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Breaking text into slide content...</div>
+                        </div>
+                        <div class="processing-step" id="step-2">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Extracting template style and layout...</div>
+                        </div>
+                        <div class="processing-step" id="step-3">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Applying LLM for content optimization...</div>
+                        </div>
+                        <div class="processing-step" id="step-4">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Generating slides with template styling...</div>
+                        </div>
+                        <div class="processing-step" id="step-5">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Finalizing presentation structure...</div>
+                        </div>
+                        <div class="processing-step" id="step-6">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-text">Packaging download file...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success/Download Section -->
+            <div class="download-section" id="downloadSection" style="display: none;">
+                <div class="card card--success">
+                    <div class="success-content">
+                        <div class="success-icon">✅</div>
+                        <h3>Presentation Generated Successfully!</h3>
+                        <p>Your PowerPoint presentation has been created with your template's styling and optimized content structure.</p>
+                        
+                        <div class="download-controls">
+                            <button type="button" class="btn btn--primary btn--lg" id="downloadBtn">
+                                <span>📥 Download Presentation</span>
+                            </button>
+                            <button type="button" class="btn btn--outline btn--lg" id="createAnotherBtn">
+                                Create Another Presentation
+                            </button>
+                        </div>
+
+                        <div class="presentation-stats">
+                            <div class="stat">
+                                <div class="stat-value" id="slideCount">-</div>
+                                <div class="stat-label">Slides Generated</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="processingTime">-</div>
+                                <div class="stat-label">Processing Time</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="templateElements">-</div>
+                                <div class="stat-label">Template Elements Applied</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Messages -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="card card--error">
+                    <div class="error-content">
+                        <div class="error-icon">❌</div>
+                        <h3>Processing Error</h3>
+                        <p id="errorText">An error occurred while processing your presentation.</p>
+                        <button type="button" class="btn btn--outline" id="retryBtn">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Text to PowerPoint Generator. Transform your ideas into professional presentations.</p>
+                <div class="footer-links">
+                    <a href="#" target="_blank">Privacy Policy</a>
+                    <a href="#" target="_blank">Terms of Service</a>
+                    <a href="#" target="_blank">GitHub Repository</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
